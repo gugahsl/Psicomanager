@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PsicoManager - Plataforma de Gestao para Clinicas de Psicologia. Gerencie agendamentos, prontuarios e financeiro em um so lugar." />
+  <title>PsicoManager | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+      </div>
+      <span class="brand-name">PsicoManager</span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu principal">
+      <div class="nav-section-label">Principal</div>
+      <a href="#dashboard" class="nav-item active" id="nav-dashboard" onclick="showSection('dashboard', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="#agenda" class="nav-item" id="nav-agenda" onclick="showSection('agenda', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agenda (Calendário)
+      </a>
+
+      <div class="nav-section-label">Clínico</div>
+      <a href="#pacientes" class="nav-item" id="nav-pacientes" onclick="showSection('pacientes', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Pacientes & Prontuário
+      </a>
+      <a href="#lembretes" class="nav-item" id="nav-lembretes" onclick="showSection('lembretes', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Lembretes
+      </a>
+      <a href="#documentos" class="nav-item" id="nav-documentos" onclick="showSection('documentos', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Documentos & Modelos
+      </a>
+
+      <div class="nav-section-label">Financeiro</div>
+      <a href="#financeiro" class="nav-item" id="nav-financeiro" onclick="showSection('financeiro', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Fluxo de Caixa
+      </a>
+      <a href="#planos" class="nav-item" id="nav-planos" onclick="showSection('planos', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Planos de Clientes
+      </a>
+      <a href="#convenios" class="nav-item" id="nav-convenios" onclick="showSection('convenios', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        Convênios & Repasse
+      </a>
+
+      <div class="nav-section-label">Administração</div>
+      <a href="#espacos" class="nav-item" id="nav-espacos" onclick="showSection('espacos', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Salas & Recursos
+      </a>
+      <a href="#tarefas" class="nav-item" id="nav-tarefas" onclick="showSection('tarefas', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Tarefas (Kanban)
+      </a>
+
+      <div class="nav-section-label">Segurança & Analíticos</div>
+      <a href="#relatorios" class="nav-item" id="nav-relatorios" onclick="showSection('relatorios', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Relatórios & Dashboard
+      </a>
+      <a href="#seguranca" class="nav-item" id="nav-seguranca" onclick="showSection('seguranca', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Segurança & Logs
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="sidebarAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarUserName">Carregando...</span>
+          <span class="user-role" id="sidebarUserRole">...</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()" aria-label="Abrir menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <button class="btn-refresh" id="btnRefresh" onclick="loadDashboard()" title="Atualizar dados">
+        <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+        </svg>
+        Atualizar
+      </button>
+    </header>
+
+    <!-- ===== SECTION: DASHBOARD ===== -->
+    <section id="section-dashboard" class="section active" aria-label="Dashboard de relatorios">
+
+      <div class="page-header">
+        <h1>Visao Geral da Clinica</h1>
+        <p>Acompanhe os indicadores de atendimentos, receitas e agenda em tempo real</p>
+      </div>
+
+      <!-- Estado de Carregamento -->
+      <div id="loadingState" class="state-container" aria-live="polite">
+        <div class="spinner"></div>
+        <p>Carregando dados da clinica...</p>
+      </div>
+
+      <!-- Estado de Erro -->
+      <div id="errorState" class="state-container hidden" role="alert">
+        <div class="error-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h2>Erro ao carregar dados</h2>
+        <p id="errorMsg">Verifique sua conexao e tente novamente.</p>
+        <button class="btn-primary" onclick="loadDashboard()">Tentar novamente</button>
+      </div>
+
+      <!-- Conteudo do Dashboard -->
+      <div id="dashContent" class="hidden">
+
+        <!-- KPIs -->
+        <div class="kpi-grid" role="region" aria-label="Indicadores chave">
+          <article class="kpi-card revenue">
+            <div class="kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="kpi-info">
+              <h3>Receita do Mes</h3>
+              <p class="kpi-val" id="kpiRevenue">-</p>
+              <span class="kpi-sub">mes corrente</span>
+            </div>
+          </article>
+          <article class="kpi-card sessions">
+            <div class="kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="kpi-info">
+              <h3>Sessoes Realizadas</h3>
+              <p class="kpi-val" id="kpiSessions">-</p>
+              <span class="kpi-sub">mes corrente</span>
+            </div>
+          </article>
+          <article class="kpi-card professionals">
+            <div class="kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/></svg>
+            </div>
+            <div class="kpi-info">
+              <h3>Psicologos Ativos</h3>
+              <p class="kpi-val" id="kpiProfessionals">-</p>
+              <span class="kpi-sub">profissionais</span>
+            </div>
+          </article>
+          <article class="kpi-card pending">
+            <div class="kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="kpi-info">
+              <h3>Aguardando Confirmacao</h3>
+              <p class="kpi-val" id="kpiPending">-</p>
+              <span class="kpi-sub">agendamentos</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+          <!-- Grafico SVG de Receitas -->
+          <div class="chart-card" role="region" aria-label="Grafico de evolucao de receitas">
+            <div class="chart-card-header">
+              <h2>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Evolucao de Receitas
+              </h2>
+            </div>
+            <div class="chart-wrapper" aria-hidden="true">
+              <svg id="revenueChart" width="100%" height="100%" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Preenchido por JS -->
+              </svg>
+            </div>
+          </div>
+
+          <!-- Barras por Psicologo -->
+          <div class="chart-card" role="region" aria-label="Sessoes por profissional">
+            <div class="chart-card-header">
+              <h2>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M3 20v-8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8M13 20V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v16"/></svg>
+                Sessoes por Profissional
+              </h2>
+            </div>
+            <div class="bar-chart" id="workloadChart" role="list" aria-label="Carga de trabalho por profissional">
+              <!-- Preenchido por JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de Agendamentos Recentes -->
+        <div class="table-card" role="region" aria-label="Proximas sessoes">
+          <div class="table-card-header">
+            <h2>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Proximas Sessoes (7 dias)
+            </h2>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="appointmentsTable" aria-label="Lista de proximos agendamentos">
+              <thead>
+                <tr>
+                  <th scope="col">Paciente</th>
+                  <th scope="col">Data / Hora</th>
+                  <th scope="col">Psicologo</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsBody">
+                <!-- Preenchido por JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: AGENDA ===== -->
+    <section id="section-agenda" class="section hidden" aria-label="Modulo de Agenda">
+      <div class="page-header-row">
+        <div>
+          <h1>Agenda de Sessoes</h1>
+          <p>Crie, confirme e cancele consultas com validacao de conflito de horario</p>
+        </div>
+        <button class="btn-primary" id="btnNovoAgendamento" onclick="openModal('agenda')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo Agendamento
+        </button>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filter-bar">
+        <select class="control-select" id="filterStatus" onchange="renderAgendaList()">
+          <option value="">Todos os status</option>
+          <option value="PENDING">Pendentes</option>
+          <option value="CONFIRMED">Confirmados</option>
+          <option value="CANCELLED">Cancelados</option>
+        </select>
+      </div>
+
+      <!-- Tabela de Agendamentos -->
+      <div class="table-card" style="margin-top:0">
+        <div class="table-wrapper">
+          <table class="data-table" aria-label="Lista de agendamentos">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Data / Hora</th>
+                <th>Duracao</th>
+                <th>Psicologo</th>
+                <th>Status</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="agendaBody">
+              <tr><td colspan="6" class="empty-row"><div class="spinner"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: PACIENTES ===== -->
+    <section id="section-pacientes" class="section hidden" aria-label="Modulo de Pacientes">
+      <div class="page-header-row">
+        <div>
+          <h1>Pacientes e Prontuarios</h1>
+          <p>Cadastre pacientes, registre anamnese e evolucoes clinicas por sessao</p>
+        </div>
+        <button class="btn-primary" id="btnNovoPaciente" onclick="openModal('paciente')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo Paciente
+        </button>
+      </div>
+
+      <!-- Busca -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchPaciente" placeholder="Buscar por nome..." oninput="renderPacientesList()" />
+        </div>
+      </div>
+
+      <!-- Cards de Pacientes -->
+      <div id="pacientesGrid" class="pacientes-grid">
+        <!-- Preenchido por JS -->
+      </div>
+    </section>
+
+    <!-- ===== MODAL GLOBAL ===== -->
+    <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal" id="modalBox">
+        <div class="modal-header">
+          <h2 id="modalTitle">Titulo</h2>
+          <button class="modal-close" onclick="closeModal()" aria-label="Fechar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Preenchido por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION: FINANCEIRO ===== -->
+    <section id="section-financeiro" class="section hidden" aria-label="Módulo Financeiro">
+      <div class="page-header-row">
+        <div>
+          <h1>Fluxo de Caixa</h1>
+          <p>Controle de receitas, despesas, faturamento e integração com Pix</p>
+        </div>
+        <div class="action-group">
+          <button class="btn-secondary" onclick="openModal('receita')">Nova Receita / PIX</button>
+          <button class="btn-primary" onclick="openModal('despesa')">Nova Despesa</button>
+        </div>
+      </div>
+      <!-- Resumo Financeiro Cards -->
+      <div class="kpi-grid" style="margin-bottom:1.5rem; margin-top: 1rem;">
+        <div class="kpi-card" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2)">
+          <div class="kpi-info">
+            <h3>Total Receitas</h3>
+            <p class="kpi-val" id="finTotalIncome">R$ 0,00</p>
+          </div>
+        </div>
+        <div class="kpi-card" style="background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2)">
+          <div class="kpi-info">
+            <h3>Total Despesas</h3>
+            <p class="kpi-val" id="finTotalExpense">R$ 0,00</p>
+          </div>
+        </div>
+        <div class="kpi-card" style="background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.2)">
+          <div class="kpi-info">
+            <h3>Saldo em Caixa</h3>
+            <p class="kpi-val" id="finBalance">R$ 0,00</p>
+          </div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-wrapper">
+          <table class="data-table" aria-label="Lançamentos Financeiros">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Tipo</th>
+                <th>Valor</th>
+                <th>Sessão Associada</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="financeiroBody">
+              <!-- JS dynamic populate -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: PLANOS ===== -->
+    <section id="section-planos" class="section hidden" aria-label="Módulo de Planos de Clientes">
+      <div class="page-header-row">
+        <div>
+          <h1>Planos & Pacotes por Cliente</h1>
+          <p>Pacotes de sessões estruturadas, controle de saldo e descontos</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('plano_pacote')">Novo Pacote</button>
+      </div>
+      <div id="planosGrid" class="pacientes-grid" style="margin-top: 1rem;">
+        <!-- JS dynamic populate -->
+      </div>
+    </section>
+
+    <!-- ===== SECTION: CONVENIOS ===== -->
+    <section id="section-convenios" class="section hidden" aria-label="Módulo de Convênios">
+      <div class="page-header-row">
+        <div>
+          <h1>Convênios & Repasses</h1>
+          <p>Cadastro de operadoras de saúde, coparticipação e regras de pagamento</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('convenio')">Novo Convênio</button>
+      </div>
+      <div id="conveniosGrid" class="pacientes-grid" style="margin-top: 1rem;">
+        <!-- JS dynamic populate -->
+      </div>
+    </section>
+
+    <!-- ===== SECTION: LEMBRETES ===== -->
+    <section id="section-lembretes" class="section hidden" aria-label="Módulo de Lembretes">
+      <div class="page-header-row">
+        <div>
+          <h1>Lembretes de Consultas</h1>
+          <p>Lista de pacientes com consultas agendadas. Envie avisos por E-mail e WhatsApp em um único clique.</p>
+        </div>
+      </div>
+
+      <!-- Busca e Filtros -->
+      <div class="filter-bar" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchReminder" placeholder="Buscar por paciente..." oninput="renderLembretes()" />
+        </div>
+      </div>
+
+      <div class="table-card" style="margin-top: 0;">
+        <div class="table-wrapper">
+          <table class="data-table" aria-label="Lista de Lembretes de Consultas">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Psicólogo(a)</th>
+                <th>Sessão Agendada</th>
+                <th>Tipo</th>
+                <th>Mensagem</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lembretesBody">
+              <!-- JS dynamic populate -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: DOCUMENTOS ===== -->
+    <section id="section-documentos" class="section hidden" aria-label="Módulo de Documentos">
+      <div class="page-header-row">
+        <div>
+          <h1>Documentos & Certificados</h1>
+          <p>Emissão de laudos, recibos e atestados a partir de templates com preenchimento automático</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('documento_novo')">Criar Documento</button>
+      </div>
+      <div class="charts-grid" style="grid-template-columns: 1fr 2fr; margin-top: 1rem;">
+        <!-- Templates List -->
+        <div class="chart-card">
+          <div class="chart-card-header"><h2>Modelos Disponíveis</h2></div>
+          <div class="bar-chart" id="documentTemplatesList" style="padding:1rem; gap:0.5rem">
+            <!-- JS dynamic templates list -->
+          </div>
+        </div>
+        <!-- Generated Documents List -->
+        <div class="table-card" style="margin-top:0">
+          <div class="table-card-header"><h2>Documentos Emitidos</h2></div>
+          <div class="table-wrapper">
+            <table class="data-table" aria-label="Documentos Emitidos">
+              <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Paciente</th>
+                  <th>Tipo</th>
+                  <th>Criado Em</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="documentosBody">
+                <!-- JS dynamic documents -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: ESPACOS ===== -->
+    <section id="section-espacos" class="section hidden" aria-label="Módulo de Espaços">
+      <div class="page-header-row">
+        <div>
+          <h1>Salas & Recursos Clínicos</h1>
+          <p>Organização de salas de atendimento e evitação de conflitos de reserva</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('sala')">Nova Sala</button>
+      </div>
+      <div class="charts-grid" style="grid-template-columns: 1fr 2fr; margin-top: 1rem;">
+        <div class="chart-card">
+          <div class="chart-card-header"><h2>Salas Ativas</h2></div>
+          <div class="bar-chart" id="salasGridList" style="padding:1rem; gap:0.5rem">
+            <!-- JS dynamic list -->
+          </div>
+        </div>
+        <div class="table-card" style="margin-top:0">
+          <div class="table-card-header"><h2>Reservas de Hoje e Próximos Dias</h2></div>
+          <div class="table-wrapper">
+            <table class="data-table" aria-label="Reservas de Salas">
+              <thead>
+                <tr>
+                  <th>Sala</th>
+                  <th>Profissional</th>
+                  <th>Paciente</th>
+                  <th>Horário Início</th>
+                  <th>Horário Fim</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="salasReservasBody">
+                <!-- JS dynamic bookings -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: TAREFAS ===== -->
+    <section id="section-tarefas" class="section hidden" aria-label="Módulo de Tarefas">
+      <div class="page-header-row">
+        <div>
+          <h1>Quadro Kanban de Tarefas</h1>
+          <p>Controle de tarefas administrativas e formulários clínicos para preenchimento de pacientes</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('tarefa')">Nova Tarefa</button>
+      </div>
+      <!-- Kanban Board -->
+      <div class="kanban-board" style="margin-top: 1rem;">
+        <div class="kanban-column" id="kanban-todo">
+          <div class="kanban-column-header">A Fazer</div>
+          <div class="kanban-cards-container" id="kanban-todo-list">
+            <!-- JS dynamic cards -->
+          </div>
+        </div>
+        <div class="kanban-column" id="kanban-progress">
+          <div class="kanban-column-header">Em Progresso</div>
+          <div class="kanban-cards-container" id="kanban-progress-list">
+            <!-- JS dynamic cards -->
+          </div>
+        </div>
+        <div class="kanban-column" id="kanban-done">
+          <div class="kanban-column-header">Concluído</div>
+          <div class="kanban-cards-container" id="kanban-done-list">
+            <!-- JS dynamic cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: RELATORIOS ===== -->
+    <section id="section-relatorios" class="section hidden" aria-label="Módulo de Relatórios">
+      <div class="page-header-row">
+        <div>
+          <h1>Relatórios & Estatísticas Clínicas</h1>
+          <p>Visualização analítica de produtividade, faturamento e pendências de prontuário</p>
+        </div>
+        <div class="action-group" style="display:flex;gap:0.5rem">
+          <button class="btn-secondary" onclick="exportReportsCSV()">Exportar CSV</button>
+          <button class="btn-secondary" onclick="exportReportsPDF()">Exportar PDF</button>
+          <button class="btn-primary" onclick="exportReportsExcel()">Exportar Excel (XLSX)</button>
+        </div>
+      </div>
+      <div class="charts-grid" style="margin-top: 1rem;">
+        <!-- SVG Faturamento Anual -->
+        <div class="chart-card">
+          <div class="chart-card-header"><h2>Faturamento Mensal Estimado</h2></div>
+          <div class="chart-wrapper">
+            <svg id="reportsBillingChart" width="100%" height="100%" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid meet">
+              <!-- SVG elements created in JS -->
+            </svg>
+          </div>
+        </div>
+        <!-- Alertas de Prontuários pendentes -->
+        <div class="table-card" style="margin-top:0">
+          <div class="table-card-header"><h2>Sessões Sem Prontuário Preenchido (Atenção!)</h2></div>
+          <div class="table-wrapper">
+            <table class="data-table" aria-label="Consultas Sem Evolução">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Profissional</th>
+                  <th>Paciente</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="relatoriosPendentesBody">
+                <!-- JS dynamic listing -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: SEGURANCA ===== -->
+    <section id="section-seguranca" class="section hidden" aria-label="Módulo de Segurança e Backup">
+      <div class="page-header-row">
+        <div>
+          <h1>Logs de Auditoria & Backup de Segurança</h1>
+          <p>Rastreamento de ações de usuários e ferramenta de exportação completa para backups periódicos</p>
+        </div>
+        <div class="action-group" style="display:flex;gap:0.5rem">
+          <button class="btn-secondary" onclick="vincularGoogleAgenda()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Vincular Google Agenda
+          </button>
+          <button class="btn-primary" onclick="triggerBackupDownload()">Fazer Backup de Dados (JSON)</button>
+        </div>
+      </div>
+      <div class="table-card" style="margin-top: 1rem;">
+        <div class="table-card-header"><h2>Logs Recentes de Auditoria</h2></div>
+        <div class="table-wrapper">
+          <table class="data-table" aria-label="Logs de Auditoria">
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Usuário</th>
+                <th>Ação</th>
+                <th>Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="segurancaLogsBody">
+              <!-- JS dynamic logs -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- API Client (deve ser carregado PRIMEIRO - auth, fetch com JWT) -->
+  <script src="/js/api.js"></script>
+  <!-- Módulos do sistema -->
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/agenda.js"></script>
+  <script src="/js/pacientes.js"></script>
+  <script src="/js/financeiro.js"></script>
+  <script src="/js/planos.js"></script>
+  <script src="/js/convenios.js"></script>
+  <script src="/js/lembretes.js"></script>
+  <script src="/js/documentos.js"></script>
+  <script src="/js/espacos.js"></script>
+  <script src="/js/tarefas.js"></script>
+  <script src="/js/relatorios.js"></script>
+  <script src="/js/seguranca.js"></script>
+</body>
+</html>

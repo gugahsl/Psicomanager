@@ -1,0 +1,17 @@
+# ================================================
+# PsicoManager - Variaveis de Ambiente
+# ================================================
+
+# Porta do servidor
+PORT=5006
+
+# String de conexao com o Supabase
+# Encontre em: Supabase Dashboard > Project Settings > Database > Connection string > URI
+# SUBSTITUA os valores abaixo pelos do seu projeto:
+#   SUA_SENHA    = senha do banco (definida ao criar o projeto)
+#   SEU_PROJECT  = ID do projeto (ex: abcdefghijklmno)
+
+DATABASE_URL=postgresql://postgres:ubGPpH7nOczqTZXU@db.ryfzilnfhkrsbaezycfq.supabase.co:5432/postgres
+
+# Segredo JWT (use qualquer string longa e aleatoria)
+JWT_SECRET=psicomanager_jwt_secreto_2024_muito_seguro

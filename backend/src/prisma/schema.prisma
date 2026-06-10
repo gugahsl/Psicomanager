@@ -1,0 +1,114 @@
+// schema.prisma
+// Configuração do cliente Prisma e datasource para banco de dados PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enumeração de Perfis de Usuário (RBAC)
+enum Role {
+  ADMIN
+  PSYCHOLOGIST
+  PATIENT
+}
+
+// Enumeração de Status do Agendamento
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+// Modelo de Usuário Geral (Autenticação)
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  password     String
+  role         Role          @default(PATIENT)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  
+  // Relacionamentos específicos
+  psychologist Psychologist?
+  patient      Patient?
+}
+
+// Dados específicos do profissional de Psicologia
+model Psychologist {
+  id             String        @id @default(uuid())
+  crp            String        @unique // Registro profissional (Conselho Regional de Psicologia)
+  specialization String?
+  userId         String        @unique
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relacionamentos
+  appointments   Appointment[]
+  transactions   Transaction[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+// Dados específicos do Paciente
+model Patient {
+  id               String        @id @default(uuid())
+  phone            String?
+  birthDate        DateTime
+  anamnesis        String?       @db.Text // Registro da entrevista inicial/anamnese
+  userId           String        @unique
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relacionamentos
+  appointments     Appointment[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+// Agendamentos / Sessões de Terapia
+model Appointment {
+  id             String            @id @default(uuid())
+  dateTime       DateTime          // Data e hora de início da sessão
+  durationMinutes Int              @default(50) // Duração padrão da sessão
+  status         AppointmentStatus @default(PENDING)
+  notes          String?           @db.Text
+  
+  // Relacionamentos
+  patientId      String
+  patient        Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  psychologistId String
+  psychologist   Psychologist      @relation(fields: [psychologistId], references: [id], onDelete: Cascade)
+  
+  evolutions     Evolution[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+// Evolução Clínica por Sessão (Prontuário)
+model Evolution {
+  id            String      @id @default(uuid())
+  text          String      @db.Text // Descrição clínica do que ocorreu na sessão
+  appointmentId String
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+// Transações financeiras (para gráficos de receita)
+model Transaction {
+  id             String        @id @default(uuid())
+  amount         Decimal       @db.Decimal(10, 2)
+  type           String        // ex: "INCOME" ou "EXPENSE"
+  description    String
+  date           DateTime      @default(now())
+  
+  // Opcional: associado a um profissional
+  psychologistId String?
+  psychologist   Psychologist? @relation(fields: [psychologistId], references: [id], onDelete: SetNull)
+  
+  createdAt      DateTime      @default(now())
+}
